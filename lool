@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lool’s 18th Birthday</title>
+  <style>
+    :root {
+      --bg: #f6f3ef;
+      --paper: #ffffff;
+      --ink: #171717;
+      --muted: #6b6762;
+      --line: #e4dfd8;
+      --accent: #111111;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 14px;
+    }
+
+    .ticket-wrap {
+      width: 100%;
+      max-width: 410px;
+      position: relative;
+    }
+
+    .ticket {
+      background: var(--paper);
+      border-radius: 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+      border: 1px solid var(--line);
+    }
+
+    .ticket-top {
+      padding: 32px 26px 26px;
+      text-align: center;
+      border-bottom: 2px dashed var(--line);
+      position: relative;
+    }
+
+    .ticket-top::before,
+    .ticket-top::after {
+      content: "";
+      position: absolute;
+      bottom: -13px;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid var(--line);
+    }
+    .ticket-top::before { left: -13px; }
+    .ticket-top::after { right: -13px; }
+
+    .eyebrow {
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      font-size: 32px;
+      line-height: 1.12;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+
+    .badge-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #faf8f5;
+      border: 1px solid var(--line);
+      padding: 6px 12px;
+      border-radius: 999px;
+    }
+
+    .ticket-body {
+      padding: 26px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .datetime-btn {
+      width: 100%;
+      background: #faf8f5;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .datetime-btn:hover {
+      border-color: var(--ink);
+      background: #f4f0ea;
+    }
+
+    .datetime-btn:active { transform: scale(0.99); }
+
+    .date-main {
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .time-sub {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 2px;
+      display: block;
+    }
+
+    .cal-pill {
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent);
+      color: #fff;
+      padding: 8px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .cal-links {
+      display: none;
+      gap: 8px;
+      flex-wrap: wrap;
+      padding: 0 2px;
+    }
+
+    .cal-links.show { display: flex; }
+
+    .cal-links a {
+      flex: 1;
+      min-width: 150px;
+      text-align: center;
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink);
+      background: #faf8f5;
+      border: 1px solid var(--line);
+      padding: 10px 12px;
+      border-radius: 12px;
+    }
+
+    .location-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+    }
+
+    .loc-title {
+      font-size: 13px;
+      letter-spacing: 0.14em;
+      font-weight: 800;
+      text-transform: uppercase;
+    }
+
+    .loc-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .map-link {
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    .ticket-footer {
+      padding: 16px 26px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .sound-btn {
+      border: 1px solid var(--line);
+      background: #faf8f5;
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .gate {
+      position: fixed;
+      inset: 0;
+      background: rgba(246, 243, 239, 0.92);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 50;
+      transition: opacity 0.3s ease;
+    }
+
+    .gate.hide {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gate-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 16px 28px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.16);
+    }
+  </style>
+</head>
+<body>
+  <div class="gate" id="gate">
+    <button class="gate-btn" id="gateBtn">Tap to Open Ticket</button>
+  </div>
+
+  <audio id="song" src="song.mp3" preload="auto" loop playsinline></audio>
+
+  <div class="ticket-wrap">
+    <section class="ticket" aria-label="Invitation Ticket">
+      <header class="ticket-top">
+        <div class="eyebrow">YOU ARE INVITED</div>
+        <h1>Lool’s 18th Birthday</h1>
+        <div class="badge-row">ADMIT ONE • DIGITAL PASS</div>
+      </header>
+
+      <div class="ticket-body">
+        <button class="datetime-btn" id="dateTrigger" type="button">
+          <span>
+            <span class="date-main">January 12,</span>
+            <span class="time-sub">8:00 PM</span>
+          </span>
+          <span class="cal-pill">+ Calendar</span>
+        </button>
+
+        <div class="cal-links" id="calLinks">
+          <a id="gcalLink" target="_blank" rel="noopener">Google Calendar</a>
+          <a id="icsDownload" download="Lools-18th-Birthday.ics">Download .ics</a>
+        </div>
+
+        <div class="location-card">
+          <div>
+            <div class="loc-title">MY HOUSE</div>
+            <div class="loc-sub">21.562044, 39.238903</div>
+          </div>
+          <a class="map-link" href="https://maps.google.com/?q=21.562044,39.238903" target="_blank" rel="noopener">
+            Open in Google Maps
+          </a>
+        </div>
+      </div>
+
+      <footer class="ticket-footer">
+        <span>JAN 12 • 20:00</span>
+        <button class="sound-btn" id="soundBtn" type="button">Sound: On</button>
+      </footer>
+    </section>
+  </div>
+
+  <script>
+    const song = document.getElementById("song");
+    const gate = document.getElementById("gate");
+    const gateBtn = document.getElementById("gateBtn");
+    const soundBtn = document.getElementById("soundBtn");
+    const dateTrigger = document.getElementById("dateTrigger");
+    const calLinks = document.getElementById("calLinks");
+    const gcalLink = document.getElementById("gcalLink");
+    const icsDownload = document.getElementById("icsDownload");
+
+    function tryPlay() {
+      song.play().then(() => {
+        gate.classList.add("hide");
+        soundBtn.textContent = "Sound: On";
+      }).catch(() => {
+        soundBtn.textContent = "Sound: Off";
+      });
+    }
+
+    window.addEventListener("DOMContentLoaded", tryPlay);
+    gateBtn.addEventListener("click", tryPlay);
+
+    soundBtn.addEventListener("click", () => {
+      if (song.paused) {
+        song.play();
+        soundBtn.textContent = "Sound: On";
+      } else {
+        song.pause();
+        soundBtn.textContent = "Sound: Off";
+      }
+    });
+
+    // January 12, 2027 8:00 PM Asia/Riyadh (UTC+3) => 17:00 UTC to 20:00 UTC
+    const startUtc = "20270112T170000Z";
+    const endUtc = "20270112T200000Z";
+    const title = "Lool’s 18th Birthday";
+    const locUrl = "https://maps.google.com/?q=21.562044,39.238903";
+
+    gcalLink.href =
+      "https://calendar.google.com/calendar/render?action=TEMPLATE" +
+      "&text=" + encodeURIComponent(title) +
+      "&dates=" + startUtc + "/" + endUtc +
+      "&location=" + encodeURIComponent(locUrl);
+
+    const icsText = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//Lool Invite//EN",
+      "BEGIN:VEVENT",
+      "DTSTART:" + startUtc,
+      "DTEND:" + endUtc,
+      "SUMMARY:" + title,
+      "LOCATION:" + locUrl,
+      "END:VEVENT",
+      "END:VCALENDAR"
+    ].join("\r\n");
+
+    const icsBlob = new Blob([icsText], { type: "text/calendar;charset=utf-8" });
+    icsDownload.href = URL.createObjectURL(icsBlob);
+
+    dateTrigger.addEventListener("click", () => {
+      calLinks.classList.add("show");
+      icsDownload.click();
+    });
+  </script>
+</body>
+</html>
